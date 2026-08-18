@@ -1,252 +1,82 @@
-<!-- Generated with Claude -->
-
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Business Analytics Portfolio</title>
-
+    <meta name="description" content="Pengxin Wu - Business Analytics, Data Science, and Financial Analytics portfolio." />
+    <title>Pengxin Wu | Analytics Portfolio</title>
     <style>
-      /* ============================================================
-       BASIC STYLES — students can tweak colors/fonts here
-       ============================================================ */
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      body {
-        font-family: Arial, Helvetica, sans-serif;
-        color: #222;
-        background: #f7f7f7;
-        line-height: 1.5;
-      }
-
-      .container {
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 40px 20px;
-      }
-
-      /* ---------- HEADER (photo + name + subheading) ---------- */
-      header {
-        text-align: center;
-        margin-bottom: 30px;
-      }
-
-      /* Empty space for photo — replace with your own <img> if you like */
-      .photo {
-        width: 140px;
-        height: 140px;
-        border-radius: 50%;
-        background: #ddd;
-        border: 2px dashed #aaa;
-        margin: 0 auto 16px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #888;
-        font-size: 13px;
-      }
-
-      header h1 {
-        font-size: 28px;
-        margin-bottom: 6px;
-      } /* NAME */
-      header p {
-        font-size: 16px;
-        color: #555;
-      } /* EXPERIENCES */
-
-      /* ---------- TABS ---------- */
-      .tabs {
-        display: flex;
-        justify-content: center;
-        gap: 10px;
-        margin-bottom: 24px;
-      }
-
-      .tab-button {
-        padding: 10px 22px;
-        border: 1px solid #ccc;
-        background: #fff;
-        cursor: pointer;
-        font-size: 15px;
-        border-radius: 4px;
-      }
-
-      .tab-button.active {
-        background: #2c3e50;
-        color: #fff;
-        border-color: #2c3e50;
-      }
-
-      /* ---------- TAB CONTENT ---------- */
-      .tab-content {
-        display: none;
-      }
-      .tab-content.active {
-        display: block;
-      }
-
-      .panel {
-        background: #fff;
-        border: 1px solid #eee;
-        border-radius: 6px;
-        padding: 24px;
-      }
-
-      /* ---------- PROJECT CARDS (1 x 3 grid) ---------- */
-      .cards {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-      }
-
-      .card {
-        border: 1px solid #eee;
-        border-radius: 6px;
-        overflow: hidden;
-        background: #fff;
-      }
-
-      /* Empty space for project photo */
-      .card-photo {
-        height: 120px;
-        background: #ddd;
-        border-bottom: 1px dashed #aaa;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #888;
-        font-size: 12px;
-      }
-
-      .card-text {
-        padding: 14px;
-      }
-      .card-text h3 {
-        font-size: 16px;
-        margin-bottom: 6px;
-      }
-      .card-text p {
-        font-size: 14px;
-        color: #555;
-      }
-
-      /* ---------- MOBILE: stack cards vertically ---------- */
-      @media (max-width: 640px) {
-        .cards {
-          grid-template-columns: 1fr;
-        }
-      }
+      :root { --navy: #132a43; --blue: #1f5d8c; --sky: #eaf3f8; --ink: #1d2935; --muted: #5d6874; --line: #dce5ec; --paper: #fff; }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; font-family: "Segoe UI", Arial, Helvetica, sans-serif; color: var(--ink); background: #f5f8fa; line-height: 1.65; }
+      .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+      .hero { background: linear-gradient(135deg, var(--navy), #1f5d8c); color: #fff; padding: 64px 0 56px; }
+      .hero-content { display: flex; align-items: center; gap: 32px; }
+      .photo { width: 142px; height: 142px; border-radius: 50%; object-fit: cover; border: 4px solid rgba(255,255,255,.8); background: #dfe7ed; flex: 0 0 auto; }
+      .eyebrow { margin: 0 0 8px; color: #bde1f4; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+      h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 3.5rem); line-height: 1.1; }
+      .headline { margin: 12px 0 22px; font-size: clamp(1rem, 2.5vw, 1.25rem); color: #edf7fc; }
+      .button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border: 1px solid transparent; border-radius: 6px; background: #fff; color: var(--navy); font-weight: 700; text-decoration: none; transition: transform .18s ease, background .18s ease; }
+      .button:hover { transform: translateY(-2px); background: #edf7fc; }
+      main { padding: 48px 0 64px; }
+      .section { margin-bottom: 48px; }
+      .section-heading { margin: 0 0 18px; font-size: 1.45rem; color: var(--navy); }
+      .section-heading::after { content: ""; display: block; width: 46px; height: 3px; margin-top: 8px; background: #58a6c9; }
+      .panel, .project-card { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 5px 18px rgba(22,48,69,.05); }
+      .panel { padding: 28px; }
+      .panel p { margin: 0; color: #354452; }
+      .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+      .skill { padding: 8px 13px; border-radius: 999px; background: var(--sky); color: #24516f; font-size: .92rem; font-weight: 600; }
+      .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+      .project-card { overflow: hidden; display: flex; flex-direction: column; }
+      .project-top { padding: 24px 24px 10px; border-top: 5px solid #58a6c9; }
+      .project-body { padding: 8px 24px 26px; }
+      .project-label { margin: 0 0 7px; color: var(--blue); font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+      .project-card h3 { margin: 0; color: var(--navy); font-size: 1.17rem; line-height: 1.35; }
+      .project-card p { margin: 0; color: var(--muted); font-size: .96rem; }
+      footer { padding: 24px; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: .9rem; }
+      @media (max-width: 680px) { .container { padding: 0 18px; } .hero { padding: 42px 0; } .hero-content { align-items: flex-start; gap: 20px; } .photo { width: 88px; height: 88px; } main { padding-top: 36px; } .panel { padding: 22px; } .projects { grid-template-columns: 1fr; } }
+      @media (max-width: 420px) { .hero-content { flex-direction: column; } .photo { width: 100px; height: 100px; } }
     </style>
   </head>
-
   <body>
-    <div class="container">
-      <!-- ============================================================
-         HEADER: photo, name, experiences
-         ============================================================ -->
-      <header>
-        <!-- Replace this div with <img src="your-photo.jpg" class="photo"> -->
-        <img src="profile.png" class="photo" alt="Pengxin Wu">
-
-        <h1>Pengxin Wu</h1>
-        <p>Business Analyst · SQL · Python · Tableau</p>
-      </header>
-
-      <!-- ============================================================
-         TABS
-         ============================================================ -->
-      <div class="tabs">
-        <button class="tab-button active" onclick="showTab('about')">
-          About Me
-        </button>
-        <button class="tab-button" onclick="showTab('projects')">
-          Projects
-        </button>
-      </div>
-
-      <!-- ---------- TAB 1: ABOUT ME ---------- -->
-      <div id="about" class="tab-content active">
-        <div class="panel">
-          <p>
-            I am currently pursuing a Master of Management in Analytics at McGill University after completing a bachelor’s degree in Financial 
-            Mathematics at the University of Alberta. My academic background has built a strong foundation in quantitative analysis, statistics,
-            and finance, while my graduate studies are further developing my skills in data analytics, programming, and business decision-making. 
-            I have also passed CFA Level I, strengthening my understanding of financial analysis and investment fundamentals. 
-            I am particularly interested in applying data-driven approaches to solve business problems and support strategic decision-making, 
-            with career interests in business analytics, data science, consulting, and financial services. I also enjoy connecting with students,
-            alumni, and professionals to exchange ideas, learn from different experiences, and build meaningful professional relationships.
-          </p>
+    <header class="hero">
+      <div class="container hero-content">
+        <img src="profile.png" class="photo" alt="Portrait of Pengxin Wu" />
+        <div>
+          <p class="eyebrow">Analytics Portfolio</p>
+          <h1>Pengxin Wu</h1>
+          <p class="headline">Business Analytics &middot; Data Science &middot; Financial Analytics</p>
+          <a class="button" href="https://github.com/pengxin1020-lgtm" target="_blank" rel="noopener noreferrer">View GitHub Profile <span aria-hidden="true">&nearr;</span></a>
         </div>
       </div>
-
-      <!-- ---------- TAB 2: PROJECTS ---------- -->
-      <div id="projects" class="tab-content">
-        <div class="cards">
-          <!-- CARD 1 -->
-          <div class="card">
-            <div class="card-photo">Project Image</div>
-            <div class="card-text">
-              <h3>Project Title</h3>
-              <p> Participated in the Kaggle NFL Big Data Bowl 2026 to predict player movement and pass-play outcomes using real NFL tracking data. 
-                I was primarily responsible for collecting and preparing the spatiotemporal data and developing the mathematical model, 
-                including a continuous-time Markov chain with cemetery states based on features such as receiver–defender distance and angle. 
-                The model was used to estimate Catch, Incompletion, and Interception probabilities and achieved an RMSE of 0.29, with further 
-                improvements in progress.
-</p>
-            </div>
-          </div>
-
-          <!-- CARD 2 -->
-          <div class="card">
-            <div class="card-photo">Project Image</div>
-            <div class="card-text">
-              <h3>NFL Player Motion & Pass Outcome Prediction Using Markov Models</h3>
-              <p>Short description of what you did and the tools you used.</p>
-            </div>
-          </div>
-
-          <!-- CARD 3 -->
-          <div class="card">
-            <div class="card-photo">Project Image</div>
-            <div class="card-text">
-              <h3>Solar Project Optimization Through Energy Market Simulation</h3>
-              <p>
-                Built a simulation-based model to estimate the optimal solar project size near Medicine Hat, 
-                Alberta by modeling solar irradiance, electricity prices, power generation, and discounted cash flows.
-                I was responsible for collecting and preparing the weather, solar, and electricity market data, 
-                as well as developing the mathematical models used in the analysis. R was used for data processing, 
-                statistical modeling, simulation, and visualization.
-</p>
-            </div>
-          </div>
+    </header>
+    <main class="container">
+      <section class="section" id="about">
+        <h2 class="section-heading">About Me</h2>
+        <div class="panel"><p>I am pursuing a Master of Management in Analytics at McGill University after completing a Bachelor's degree in Financial Mathematics at the University of Alberta. My background combines quantitative analysis, statistics, and finance with graduate-level training in data analytics, programming, and business decision-making. Having passed CFA Level I, I also bring a strong grounding in financial analysis and investment fundamentals. I am interested in applying data-driven approaches to solve business problems and support strategic decisions across business analytics, data science, consulting, and financial services.</p></div>
+      </section>
+      <section class="section" id="skills">
+        <h2 class="section-heading">Core Skills</h2>
+        <div class="skills" aria-label="Core skills">
+          <span class="skill">Python</span><span class="skill">SQL</span><span class="skill">R</span><span class="skill">Tableau</span><span class="skill">Statistics</span><span class="skill">Data Analysis</span><span class="skill">Simulation</span><span class="skill">Financial Analysis</span><span class="skill">Git/GitHub</span>
         </div>
-      </div>
-    </div>
-
-    <!-- ============================================================
-       SIMPLE TAB SWITCHING SCRIPT
-       ============================================================ -->
-    <script>
-      function showTab(id) {
-        // hide all tab contents
-        document.querySelectorAll(".tab-content").forEach(function (el) {
-          el.classList.remove("active");
-        });
-        // remove active state from all buttons
-        document.querySelectorAll(".tab-button").forEach(function (btn) {
-          btn.classList.remove("active");
-        });
-        // show the selected tab + highlight the clicked button
-        document.getElementById(id).classList.add("active");
-        event.target.classList.add("active");
-      }
-    </script>
-    <p>Practice git pull</p>
+      </section>
+      <section class="section" id="projects">
+        <h2 class="section-heading">Selected Projects</h2>
+        <div class="projects">
+          <article class="project-card">
+            <div class="project-top"><p class="project-label">Sports Analytics &middot; Modeling</p><h3>NFL Big Data Bowl 2026: Player Motion &amp; Pass Outcome Prediction</h3></div>
+            <div class="project-body"><p>Participated in the Kaggle NFL Big Data Bowl 2026, predicting player movement and pass-play outcomes with real NFL tracking data. I collected and prepared spatiotemporal data and developed a continuous-time Markov chain with cemetery states using features including receiver-defender distance and angle. The model estimates catch, incompletion, and interception probabilities, achieving an RMSE of 0.29, with further improvements in progress.</p></div>
+          </article>
+          <article class="project-card">
+            <div class="project-top"><p class="project-label">Financial Analytics &middot; Simulation</p><h3>Solar Project Optimization Through Energy Market Simulation</h3></div>
+            <div class="project-body"><p>Built a simulation-based model to estimate the optimal solar project size near Medicine Hat, Alberta. The analysis modeled solar irradiance, electricity prices, power generation, and discounted cash flows. I collected and prepared weather, solar, and electricity market data and developed the mathematical models; R was used for data processing, statistical modeling, simulation, and visualization.</p></div>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer>&copy; 2026 Pengxin Wu &middot; Business Analytics Portfolio</footer>
   </body>
 </html>
