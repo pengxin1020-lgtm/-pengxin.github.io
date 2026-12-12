@@ -1,82 +1,188 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Pengxin Wu - Business Analytics, Data Science, and Financial Analytics portfolio." />
-    <title>Pengxin Wu | Analytics Portfolio</title>
-    <style>
-      :root { --navy: #132a43; --blue: #1f5d8c; --sky: #eaf3f8; --ink: #1d2935; --muted: #5d6874; --line: #dce5ec; --paper: #fff; }
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body { margin: 0; font-family: "Segoe UI", Arial, Helvetica, sans-serif; color: var(--ink); background: #f5f8fa; line-height: 1.65; }
-      .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-      .hero { background: linear-gradient(135deg, var(--navy), #1f5d8c); color: #fff; padding: 64px 0 56px; }
-      .hero-content { display: flex; align-items: center; gap: 32px; }
-      .photo { width: 142px; height: 142px; border-radius: 50%; object-fit: cover; border: 4px solid rgba(255,255,255,.8); background: #dfe7ed; flex: 0 0 auto; }
-      .eyebrow { margin: 0 0 8px; color: #bde1f4; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-      h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 3.5rem); line-height: 1.1; }
-      .headline { margin: 12px 0 22px; font-size: clamp(1rem, 2.5vw, 1.25rem); color: #edf7fc; }
-      .button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border: 1px solid transparent; border-radius: 6px; background: #fff; color: var(--navy); font-weight: 700; text-decoration: none; transition: transform .18s ease, background .18s ease; }
-      .button:hover { transform: translateY(-2px); background: #edf7fc; }
-      main { padding: 48px 0 64px; }
-      .section { margin-bottom: 48px; }
-      .section-heading { margin: 0 0 18px; font-size: 1.45rem; color: var(--navy); }
-      .section-heading::after { content: ""; display: block; width: 46px; height: 3px; margin-top: 8px; background: #58a6c9; }
-      .panel, .project-card { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 5px 18px rgba(22,48,69,.05); }
-      .panel { padding: 28px; }
-      .panel p { margin: 0; color: #354452; }
-      .skills { display: flex; flex-wrap: wrap; gap: 10px; }
-      .skill { padding: 8px 13px; border-radius: 999px; background: var(--sky); color: #24516f; font-size: .92rem; font-weight: 600; }
-      .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-      .project-card { overflow: hidden; display: flex; flex-direction: column; }
-      .project-top { padding: 24px 24px 10px; border-top: 5px solid #58a6c9; }
-      .project-body { padding: 8px 24px 26px; }
-      .project-label { margin: 0 0 7px; color: var(--blue); font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-      .project-card h3 { margin: 0; color: var(--navy); font-size: 1.17rem; line-height: 1.35; }
-      .project-card p { margin: 0; color: var(--muted); font-size: .96rem; }
-      footer { padding: 24px; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: .9rem; }
-      @media (max-width: 680px) { .container { padding: 0 18px; } .hero { padding: 42px 0; } .hero-content { align-items: flex-start; gap: 20px; } .photo { width: 88px; height: 88px; } main { padding-top: 36px; } .panel { padding: 22px; } .projects { grid-template-columns: 1fr; } }
-      @media (max-width: 420px) { .hero-content { flex-direction: column; } .photo { width: 100px; height: 100px; } }
-    </style>
-  </head>
-  <body>
-    <header class="hero">
-      <div class="container hero-content">
-        <img src="profile.png" class="photo" alt="Portrait of Pengxin Wu" />
-        <div>
-          <p class="eyebrow">Analytics Portfolio</p>
-          <h1>Pengxin Wu</h1>
-          <p class="headline">Business Analytics &middot; Data Science &middot; Financial Analytics</p>
-          <a class="button" href="https://github.com/pengxin1020-lgtm" target="_blank" rel="noopener noreferrer">View GitHub Profile <span aria-hidden="true">&nearr;</span></a>
-        </div>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Selected finance, risk, and analytics projects by Pengxin Wu, Master of Management in Analytics student at McGill University.">
+<title>Pengxin Wu | Analytics Portfolio</title>
+<style>
+  :root {
+    color-scheme: light;
+    --navy: #102b40; --ink: #173246; --muted: #475d6b;
+    --teal: #086263; --line: #d5e2e6; --page: #f0f5f7;
+    font: 100%/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); }
+  a { color: var(--teal); text-underline-offset: .19em; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid #ba8322; outline-offset: 4px; }
+  .wrap { width: min(1100px, calc(100% - 3rem)); margin: auto; }
+  .skip { position: absolute; z-index: 1; left: 1rem; top: -5rem; background: white; padding: .5rem; }
+  .skip:focus { top: .5rem; }
+  header { color: #fff; background: linear-gradient(115deg, var(--navy), #205374); }
+  header a, footer a { color: inherit; }
+  nav { display: flex; min-height: 4rem; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid #7896aa; }
+  nav a { font-size: .94rem; font-weight: 650; }
+  nav a:first-child { text-decoration: none; }
+  nav .links { display: flex; flex-wrap: wrap; gap: .3rem 1.25rem; }
+  .hero { display: grid; grid-template-columns: 1fr 158px; align-items: center; gap: 2.5rem; padding: 3.75rem 0 4.1rem; }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: clamp(3rem, 8vw, 5.5rem); line-height: 1; letter-spacing: -.06em; margin: .2em 0; }
+  h2 { font-size: clamp(1.75rem, 4vw, 2.4rem); line-height: 1.12; letter-spacing: -.035em; margin-bottom: 1.25rem; }
+  h3 { line-height: 1.25; font-size: 1.28rem; letter-spacing: -.02em; }
+  .field { font-weight: 650; color: #cde5ec; }
+  .hero p + p { margin-top: .5rem; max-width: 39rem; }
+  .portrait { height: auto; aspect-ratio: 1; width: 100%; object-fit: cover; border: 4px solid white; border-radius: 50%; }
+  .button { display: inline-block; padding: .55rem 1rem; margin-top: 1.25rem; background: #effbfa; color: var(--navy); text-decoration: none; font-weight: 700; border-radius: .35rem; }
+  .button:hover { background: #cde5ec; }
+  main { padding: 2.6rem 0 3.5rem; }
+  main section + section { margin-top: 3.1rem; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+  article, .about { background: white; border: 1px solid var(--line); border-radius: .75rem; padding: clamp(1rem, 3vw, 1.55rem); }
+  .topic { color: var(--teal); font-weight: 720; font-size: .875rem; margin-bottom: .35rem; }
+  article h3 + p, article .result, article h4 + p { margin-top: .5rem; }
+  .result { font-weight: 660; color: var(--teal); }
+  details { margin-top: 1rem; border-top: 1px solid var(--line); }
+  summary { font-weight: 700; color: var(--teal); cursor: pointer; padding-top: .65rem; }
+  summary:hover { text-decoration: underline; text-underline-offset: .19em; }
+  h4 { margin: .8rem 0 0; font-size: 1rem; }
+  details p { color: var(--muted); }
+  figure { margin: 1rem 0 0; }
+  figcaption { font-size: .88rem; margin-bottom: .5rem; }
+  .bars { list-style: none; padding: 0; margin: 0; font-size: .875rem; font-variant-numeric: tabular-nums; }
+  .bars li { display: grid; grid-template-columns: 4.2rem minmax(1rem, 1fr) 3.8rem; gap: .45rem; align-items: center; }
+  .bars span:last-child { text-align: right; }
+  .bar-track { background: var(--page); border-radius: .25rem; }
+  .bar { display: block; height: .6rem; border-radius: .25rem; background: #428988; width: var(--bar); }
+  .alert .bar { background: #976218; }
+  .about p + p { margin-top: .75rem; }
+  footer { padding: 1.15rem 0; color: white; background: var(--navy); }
+  @media (max-width: 660px) {
+    .wrap { width: calc(100% - 2rem); }
+    .grid { grid-template-columns: 1fr; }
+    .hero { grid-template-columns: 1fr; padding: 2.25rem 0 2.75rem; gap: 1.5rem; }
+    .portrait { width: 104px; grid-row: 1; }
+    nav { align-items: flex-start; padding-block: .75rem; }
+    nav .links { justify-content: flex-end; gap: .2rem .7rem; }
+  }
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header id="home">
+  <div class="wrap">
+    <nav aria-label="Main navigation">
+      <a href="#home">Pengxin Wu</a>
+      <div class="links">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="https://github.com/pengxin1020-lgtm">GitHub</a>
+        <a href="https://www.linkedin.com/in/pengxin-wu-4b66612a7/">LinkedIn</a>
       </div>
-    </header>
-    <main class="container">
-      <section class="section" id="about">
-        <h2 class="section-heading">About Me</h2>
-        <div class="panel"><p>I am pursuing a Master of Management in Analytics at McGill University after completing a Bachelor's degree in Financial Mathematics at the University of Alberta. My background combines quantitative analysis, statistics, and finance with graduate-level training in data analytics, programming, and business decision-making. Having passed CFA Level I, I also bring a strong grounding in financial analysis and investment fundamentals. I am interested in applying data-driven approaches to solve business problems and support strategic decisions across business analytics, data science, consulting, and financial services.</p></div>
-      </section>
-      <section class="section" id="skills">
-        <h2 class="section-heading">Core Skills</h2>
-        <div class="skills" aria-label="Core skills">
-          <span class="skill">Python</span><span class="skill">SQL</span><span class="skill">R</span><span class="skill">Tableau</span><span class="skill">Statistics</span><span class="skill">Data Analysis</span><span class="skill">Simulation</span><span class="skill">Financial Analysis</span><span class="skill">Git/GitHub</span>
-        </div>
-      </section>
-      <section class="section" id="projects">
-        <h2 class="section-heading">Selected Projects</h2>
-        <div class="projects">
-          <article class="project-card">
-            <div class="project-top"><p class="project-label">Sports Analytics &middot; Modeling</p><h3>NFL Big Data Bowl 2026: Player Motion &amp; Pass Outcome Prediction</h3></div>
-            <div class="project-body"><p>Participated in the Kaggle NFL Big Data Bowl 2026, predicting player movement and pass-play outcomes with real NFL tracking data. I collected and prepared spatiotemporal data and developed a continuous-time Markov chain with cemetery states using features including receiver-defender distance and angle. The model estimates catch, incompletion, and interception probabilities, achieving an RMSE of 0.29, with further improvements in progress.</p></div>
-          </article>
-          <article class="project-card">
-            <div class="project-top"><p class="project-label">Financial Analytics &middot; Simulation</p><h3>Solar Project Optimization Through Energy Market Simulation</h3></div>
-            <div class="project-body"><p>Built a simulation-based model to estimate the optimal solar project size near Medicine Hat, Alberta. The analysis modeled solar irradiance, electricity prices, power generation, and discounted cash flows. I collected and prepared weather, solar, and electricity market data and developed the mathematical models; R was used for data processing, statistical modeling, simulation, and visualization.</p></div>
-          </article>
-        </div>
-      </section>
-    </main>
-    <footer>&copy; 2026 Pengxin Wu &middot; Business Analytics Portfolio</footer>
-  </body>
+    </nav>
+    <div class="hero">
+      <div>
+        <p class="field">Financial data and risk analytics</p>
+        <h1>Pengxin Wu</h1>
+        <p>McGill Master of Management in Analytics student with a background in financial mathematics. My projects cover market risk, model evaluation, and SQL reporting.</p>
+        <a class="button" href="#projects">Explore my projects</a>
+      </div>
+      <img class="portrait" src="https://pengxin1020-lgtm.github.io/-pengxin.github.io/profile.png" width="158" height="158" alt="Pengxin Wu">
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section id="projects" aria-labelledby="projects-heading">
+    <h2 id="projects-heading">Selected projects</h2>
+    <div class="grid">
+      <article id="market-volatility">
+        <p class="topic">Financial analytics · Python · Time series</p>
+        <h3>S&amp;P 500 volatility forecast monitoring</h3>
+        <p>When should an analyst investigate deteriorating forecast accuracy?</p>
+        <p class="result">The example alert fired at 5.42 percentage points of forecast MAE.</p>
+        <details>
+          <summary>Monitoring contribution and demo</summary>
+          <h4>My contribution</h4>
+          <p>I contributed model monitoring and drift detection to the team project. In a standalone synthetic demo, a rolling forecast triggers a review when recent mean absolute error (MAE) exceeds twice the baseline MAE.</p>
+          <figure>
+            <figcaption>Mean absolute error by window end. Review threshold: 2.48 percentage points.</figcaption>
+            <ul class="bars">
+              <li><span>Period 40</span><span class="bar-track" aria-hidden="true"><span class="bar" style="--bar:9%"></span></span><span>0.50 pp</span></li>
+              <li class="alert"><span>Period 45</span><span class="bar-track" aria-hidden="true"><span class="bar" style="--bar:100%"></span></span><span>5.42 pp</span></li>
+              <li><span>Period 50</span><span class="bar-track" aria-hidden="true"><span class="bar" style="--bar:11%"></span></span><span>0.59 pp</span></li>
+              <li><span>Period 55</span><span class="bar-track" aria-hidden="true"><span class="bar" style="--bar:16%"></span></span><span>0.86 pp</span></li>
+              <li><span>Period 60</span><span class="bar-track" aria-hidden="true"><span class="bar" style="--bar:18%"></span></span><span>0.98 pp</span></li>
+            </ul>
+          </figure>
+          <p><a href="https://github.com/yszgit/sp500-vol-mlops/pull/15">Monitoring pull request on GitHub</a></p>
+        </details>
+      </article>
+      <article id="fraud-detection">
+        <p class="topic">Text analytics · TF-IDF · Logistic regression</p>
+        <h3>Fraudulent job-posting detection</h3>
+        <p>Which postings should moderators prioritize when they can review just 5% of ads?</p>
+        <p class="result">83% of known fraud surfaced in the top 5% of ads on historical test folds.</p>
+        <details>
+          <summary>Baseline and evaluation</summary>
+          <h4>My contribution</h4>
+          <p>I built and tuned a logistic regression baseline, compared text with metadata, and used feature contributions to explain individual flags. We grouped near-duplicate ads before evaluation to keep reposts in the same fold.</p>
+          <h4>What the results showed</h4>
+          <p>Across five held-out folds, mean average precision was 0.448 for metadata, 0.864 for text, and 0.894 for the combined approach. Performance fell on industries excluded from training.</p>
+        </details>
+      </article>
+      <article id="solar-simulation">
+        <p class="topic">Financial analysis · R · Simulation</p>
+        <h3>Solar project sizing and energy market simulation</h3>
+        <p>What solar installation size makes financial sense near Medicine Hat, Alberta?</p>
+        <details>
+          <summary>Data and investment model</summary>
+          <h4>My contribution</h4>
+          <p>I collected and prepared weather, solar, and electricity market data and developed the mathematical models. I used R to model irradiance, generation, electricity prices, and discounted cash flows across project sizes.</p>
+        </details>
+      </article>
+      <article id="sql-workflow">
+        <p class="topic">SQL · Relational design · Reporting</p>
+        <h3>SQL document review reporting</h3>
+        <p>Which engineering document versions are awaiting review, and where is the backlog?</p>
+        <p class="result">The sample report found two pending documents in one project and zero in another.</p>
+        <details>
+          <summary>Schema and reporting logic</summary>
+          <h4>My contribution</h4>
+          <p>I built a SQLite demo with fictional records. It uses a view to identify each document’s latest version and a left join to keep versions awaiting their first review in the queue.</p>
+        </details>
+      </article>
+      <article id="graduate-employment">
+        <p class="topic">Python · PyTorch · Model evaluation</p>
+        <h3>Graduate employment risk and outreach</h3>
+        <p>Can a university prioritize outreach when it can contact only 20% of graduates?</p>
+        <p class="result">Logistic regression reached 30 of 81 unemployed respondents in the held-out sample.</p>
+        <details>
+          <summary>Model comparison and subgroup findings</summary>
+          <h4>My contribution</h4>
+          <p>I prepared the cohort, trained a logistic baseline and a neural network, and evaluated outreach coverage and subgroup errors on survey data. At 20% capacity, the selected neural network reached 29 of 81 unemployed respondents. The comparison measures simulated coverage.</p>
+        </details>
+      </article>
+      <article id="nfl-tracking">
+        <p class="topic">Sports analytics · Tracking data · Markov models</p>
+        <h3>NFL Big Data Bowl player motion and pass outcomes</h3>
+        <p>How can player location and movement inform pass-outcome probabilities?</p>
+        <details>
+          <summary>Tracking data and model</summary>
+          <h4>My contribution</h4>
+          <p>I prepared spatiotemporal NFL tracking data and developed a continuous-time Markov chain using features such as receiver–defender distance and angle. The model estimated the probabilities of catches, incompletions, and interceptions.</p>
+        </details>
+      </article>
+    </div>
+  </section>
+  <section id="about" aria-labelledby="about-heading">
+    <h2 id="about-heading">About me</h2>
+    <div class="about">
+      <p>I’m pursuing a Master of Management in Analytics at McGill University and hold a BSc in Financial Mathematics from the University of Alberta. I passed Level I of the CFA Program. I’m interested in financial data analyst and risk analytics roles where I can connect model results to decisions.</p>
+      <p><strong>Tools and methods:</strong> Python, SQL, R, Tableau, Git, statistical modelling, and simulation.</p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><a href="#home">Back to top</a></div></footer>
+</body>
 </html>
